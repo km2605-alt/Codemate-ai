@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Terminal</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1 class="terminal-title">Web Terminal</h1>
+    <div class="container">
+        <div class="sidebar">
+            <h2>Workspace</h2>
+            <ul id="file-tree" class="vscode-filetree">
+                <!-- File tree will be populated by JavaScript -->
+            </ul>
+        </div>
+        <div class="terminal">
+            <div class="terminal-content">
+                <div class="terminal-body" id="terminal-body">
+                    <div class="terminal-output">Welcome to the Web Terminal! Type 'help' to get started.</div>
+                    <div class="terminal-prompt-line">
+                        <span class="terminal-prompt-display">user@codemate:<span id="cwd">~</span>$</span>
+                        <span class="input-ghost-wrapper">
+                            <input class="terminal-input-field" id="terminal-input" autocomplete="off" autofocus spellcheck="false" />
+                            <span id="inline-autocomplete"></span>
+                        </span>
+                        <button id="ai-toggle" class="ai-toggle" title="Toggle AI mode">AI</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="help-modal" style="display:none;">
+        <div class="help-modal-content">
+            <span class="close-help" id="close-help">&times;</span>
+            <h2>Available Commands</h2>
+            <pre class="help-commands">
+pwd                   # show current directory (Linux/macOS)
+cd <folder>           # change directory
+cd ..                 # go back one level
+ls                    # list files (Linux/macOS)
+ls -l                 # detailed list (Linux/macOS)
+dir                   # list files (Windows)
+mkdir <name>          # make directory
+md <name>             # make directory (Windows alternative)
+touch <file>          # create empty file
+echo 'text' > file    # write text to file
+rm <file>             # delete file (Linux/macOS)
+del <file>            # delete file (Windows)
+rm -r <folder>        # delete folder (Linux/macOS)
+rmdir <folder>        # delete folder (Windows)
+cp a.txt b.txt        # copy file
+copy a.txt b.txt      # copy file (Windows alternative)
+mv a.txt b.txt        # move/rename (Linux/macOS)
+move a.txt b.txt      # move/rename (Windows alternative)
+cat file.txt          # show file contents (Linux/macOS)
+type file.txt         # show file contents (Windows)
+head file.txt         # show first 10 lines
+tail file.txt         # show last 10 lines
+wc file.txt           # count lines/words/chars
+grep pattern file.txt # search for pattern in file
+find . -name pattern  # search files by name
+tree                  # show directory tree
+nano file.txt         # edit file (Linux/macOS)
+open file.txt         # open file (macOS)
+open .                # open Finder (macOS)
+
+whoami                # current user
+hostname              # computer name (now always works)
+uname -a              # system details (Linux/macOS, now always works)
+sw_vers               # macOS version
+systeminfo            # Windows system details
+df -h                 # disk usage (Linux/macOS)
+free -h               # memory usage (Linux/macOS)
+echo $PATH            # show PATH variable (Linux/macOS)
+echo %PATH%           # show PATH variable (Windows)
+date                  # show current date/time
+clear                 # clear terminal
+
+ps aux                # list processes (Linux/macOS)
+tasklist              # list processes (Windows)
+top                   # live process monitor (Linux/macOS)
+htop                  # better process monitor (if installed, Linux/macOS)
+kill <pid>            # kill process (Linux/macOS)
+taskkill /PID <id> /F # kill process (Windows)
+
+ping google.com       # test connection
+ifconfig              # show IP info (Linux/macOS)
+ip a                  # modern Linux IP info
+ipconfig              # show IP info (Windows)
+netstat -an           # network connections (all OS)
+netstat -tulpn        # open ports (Linux)
+ss -tulpn             # modern Linux open ports
+Get-NetTCPConnection  # PowerShell: list open ports (Windows)
+lsof -i -P -n | grep LISTEN  # open ports (Linux/macOS)
+            </pre>
+        </div>
+    </div>
+
+    <!-- Help Button -->
+    <button id="help-btn" class="help-btn" title="Show all commands">?</button>
+
+    <!-- System Status Bar -->
+    <div class="sys-status-bar" id="sys-status-bar">
+        <span>CPU: <span id="sys-cpu">0%</span></span>
+        <span>Memory: <span id="sys-mem">0%</span></span>
+    </div>
+
+    <script src="/static/terminal.js"></script>
+</body>
+</html>
